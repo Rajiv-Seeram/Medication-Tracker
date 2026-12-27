@@ -1,10 +1,23 @@
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import { useFonts } from 'expo-font';
 
-export default function CustomButton({onPress, title}) {
+export default function CustomButton({
+    onPress,
+    title,
+    style,
+    textStyle,
+    disabled = false,
+    ...touchableProps
+}) {
     return (
-        <TouchableOpacity style={styles.button} onPress={onPress}>
-            <Text style={styles.buttonText}>{title}</Text>
+        <TouchableOpacity
+            {...touchableProps}
+            style={[styles.button, style, disabled && styles.disabled]}
+            onPress={onPress}
+            disabled={disabled}
+            accessibilityRole="button"
+            accessibilityState={{ disabled }}
+        >
+            <Text style={[styles.buttonText, textStyle, styles.fixedFont]}>{title}</Text>
         </TouchableOpacity>
     )
 }
@@ -22,9 +35,14 @@ const styles = StyleSheet.create({
         borderBottomWidth: 4,
     },
     buttonText: {
-        alignItems: 'center',
         color: "#F5F5F5",
-        fontFamily: "jua",
         fontSize: 19,
-    }
+        textAlign: 'center',
+    },
+    fixedFont: {
+        fontFamily: "jua",
+    },
+    disabled: {
+        opacity: 0.5,
+    },
 });
